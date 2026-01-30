@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ciencia & Tecnología - Portal Científico</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=IBM+Plex+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00d4ff;
+            --secondary: #7928ca;
+            --accent: #ff0080;
+            --dark: #0a0e27;
+            --darker: #050714;
+            --light: #e0f7ff;
+            --gray: #8892b0;
+            --success: #00ff88;
+            --admin: #ffd700;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'IBM Plex Sans', sans-serif;
+            background: var(--darker);
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(121, 40, 202, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(0, 212, 255, 0.15) 0%, transparent 50%),
+                linear-gradient(180deg, var(--darker) 0%, var(--dark) 100%);
+        }
+
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            background: var(--primary);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float 20s infinite;
+        }
+
+        .particle:nth-child(1) { width: 3px; height: 3px; left: 10%; animation-delay: 0s; }
+        .particle:nth-child(2) { width: 2px; height: 2px; left: 25%; animation-delay: 2s; }
+        .particle:nth-child(3) { width: 4px; height: 4px; left: 45%; animation-delay: 4s; }
+        .particle:nth-child(4) { width: 3px; height: 3px; left: 65%; animation-delay: 6s; }
+        .particle:nth-child(5) { width: 2px; height: 2px; left: 85%; animation-delay: 8s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(100vh) translateX(0); }
+            50% { transform: translateY(-10vh) translateX(50px); }
+        }
+
+        header {
+            padding: 2rem 5%;
+            background: rgba(10, 14, 39, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 212, 255, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .back-btn {
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 0.8rem 2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'IBM Plex Sans', sans-serif;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: none;
+        }
+
+        .back-btn:hover {
+            background: var(--primary);
+            color: var(--darker);
+            transform: translateX(-5px);
+        }
+
+        .back-btn.active {
+            display: block;
+        }
+
+        .view {
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .view.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 8rem 5% 6rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4.5rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--light), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto 3rem;
+        }
+
+        .cards-section {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 5%;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .card {
+            background: rgba(10, 14, 39, 0.6);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 15px;
+            padding: 2.5rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.2);
+        }
+
+        .card-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            filter: drop-shadow(0 0 10px rgba(0, 212, 255, 0.3));
+        }
+
+        .card h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--light);
+        }
+
+        .card p {
+            color: var(--gray);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-arrow {
+            color: var(--primary);
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover .card-arrow {
+            transform: translateX(10px);
+        }
+
+        .detail-view {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 5%;
+        }
+
+        .detail-header {
+            text-align: center;
+            margin-bottom: 4rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid rgba(0, 212, 255, 0.2);
+        }
+
+        .detail-icon {
+            font-size: 5rem;
+            margin-bottom: 1.5rem;
+            filter: drop-shadow(0 0 20px rgba(0, 212, 255, 0.4));
+        }
+
+        .detail-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .detail-description {
+            font-size: 1.2rem;
+            color: var(--gray);
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        .content-panel {
+            background: rgba(10, 14, 39, 0.6);
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            border-radius: 15px;
+            padding: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .panel-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .panel-icon {
+            font-size: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            background: rgba(10, 14, 39, 0.8);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 8px;
+            padding: 1rem;
+            color: var(--light);
+            font-family: 'IBM Plex Sans', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.2);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .upload-zone {
+            border: 2px dashed var(--primary);
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            background: rgba(0, 212, 255, 0.05);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            margin-bottom: 1.5rem;
+        }
+
+        .upload-zone:hover {
+            background: rgba(0, 212, 255, 0.1);
+            border-color: var(--light);
+        }
+
+        .upload-zone.drag-over {
+            background: rgba(0, 212, 255, 0.15);
+            transform: scale(1.02);
+        }
+
+        .upload-icon-large {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 1rem 2.5rem;
+            border-radius: 8px;
+            font-family: 'IBM Plex Sans', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 212, 255, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: var(--darker);
+        }
+
+        .articles-grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .article-item {
+            background: rgba(10, 14, 39, 0.8);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 10px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .article-item:hover {
+            border-color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        .article-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .article-title {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--primary);
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .article-meta {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .article-content {
+            color: var(--light);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .article-files {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .file-badge {
+            background: rgba(0, 212, 255, 0.2);
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 0.4rem 1rem;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .delete-article-btn {
+            background: rgba(255, 0, 128, 0.2);
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .delete-article-btn:hover {
+            background: var(--accent);
+            color: white;
+        }
+
+        .no-content {
+            text-align: center;
+            color: var(--gray);
+            padding: 3rem;
+            font-style: italic;
+            background: rgba(10, 14, 39, 0.4);
+            border-radius: 10px;
+        }
+
+        /* COMMENTS SECTION */
+        .comments-section {
+            background: rgba(10, 14, 39, 0.6);
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            border-radius: 15px;
+            padding: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .comments-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(0, 212, 255, 0.2);
+        }
+
+        .comments-count {
+            background: rgba(0, 212, 255, 0.2);
+            color: var(--primary);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .comment-form {
+            background: rgba(10, 14, 39, 0.4);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .admin-toggle {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .admin-toggle input[type="checkbox"] {
+            width: auto;
+            cursor: pointer;
+        }
+
+        .admin-toggle label {
+            color: var(--gray);
+            cursor: pointer;
+            margin-bottom: 0;
+        }
+
+        .comments-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .comment-item {
+            background: rgba(10, 14, 39, 0.8);
+            border: 1px solid rgba(0, 212, 255, 0.15);
+            border-left: 3px solid var(--primary);
+            border-radius: 10px;
+            padding: 1.5rem;
+            animation: slideIn 0.5s ease-out;
+            transition: all 0.3s ease;
+        }
+
+        .comment-item:hover {
+            border-left-color: var(--secondary);
+            transform: translateX(5px);
+            box-shadow: 0 5px 20px rgba(0, 212, 255, 0.1);
+        }
+
+        .comment-item.admin {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.05), rgba(121, 40, 202, 0.05));
+            border-left-color: var(--admin);
+        }
+
+        .comment-header-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .comment-user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .comment-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .comment-item.admin .comment-avatar {
+            background: linear-gradient(135deg, var(--admin), var(--accent));
+        }
+
+        .comment-user-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .comment-username {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .admin-badge {
+            background: var(--admin);
+            color: var(--darker);
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .comment-timestamp {
+            color: var(--gray);
+            font-size: 0.85rem;
+            margin-top: 0.2rem;
+        }
+
+        .comment-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .comment-delete-btn {
+            background: rgba(255, 0, 128, 0.2);
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            padding: 0.4rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.85rem;
+        }
+
+        .comment-delete-btn:hover {
+            background: var(--accent);
+            color: white;
+        }
+
+        .comment-text {
+            color: var(--light);
+            line-height: 1.8;
+            font-size: 1rem;
+            white-space: pre-wrap;
+        }
+
+        .no-comments {
+            text-align: center;
+            color: var(--gray);
+            padding: 3rem;
+            font-style: italic;
+            background: rgba(10, 14, 39, 0.4);
+            border-radius: 10px;
+        }
+
+        .success-message {
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid var(--success);
+            color: var(--success);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            display: none;
+            animation: slideDown 0.5s ease-out;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        footer {
+            background: var(--darker);
+            border-top: 1px solid rgba(0, 212, 255, 0.2);
+            padding: 3rem 5%;
+            text-align: center;
+            margin-top: 6rem;
+        }
+
+        footer p {
+            color: var(--gray);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .detail-title {
+                font-size: 2rem;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .article-header,
+            .comment-header-info {
+                flex-direction: column;
+            }
+
+            .delete-article-btn,
+            .comment-delete-btn {
+                margin-top: 1rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .comment-actions {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation">
+        <div class="particles">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+    </div>
+
+    <header>
+        <nav>
+            <div class="logo" onclick="showHome()">SCI-TECH</div>
+            <button class="back-btn" id="backBtn" onclick="showHome()">← Volver al Inicio</button>
+        </nav>
+    </header>
+
+    <div id="homeView" class="view active">
+        <section class="hero">
+            <h1>Ciencia & Tecnología</h1>
+            <p>Explorando el futuro de la innovación, la investigación científica y los avances tecnológicos que están transformando nuestro mundo.</p>
+        </section>
+
+        <section class="cards-section">
+            <div class="cards-grid" id="cardsGrid"></div>
+        </section>
+    </div>
+
+    <div id="detailView" class="view">
+        <section class="detail-view">
+            <div class="detail-header">
+                <div class="detail-icon" id="detailIcon">🧬</div>
+                <h1 class="detail-title" id="detailTitle">Biotecnología</h1>
+                <p class="detail-description" id="detailDescription">Descripción del área científica</p>
+            </div>
+
+            <div class="content-panel">
+                <h2 class="panel-title">
+                    <span class="panel-icon">📚</span>
+                    Contenido Publicado
+                </h2>
+                <div class="articles-grid" id="articlesContainer">
+                    <div class="no-content">
+                        No hay contenido publicado aún. ¡Sé el primero en agregar información!
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-panel">
+                <h2 class="panel-title">
+                    <span class="panel-icon">✍️</span>
+                    Agregar Nuevo Contenido
+                </h2>
+                
+                <div class="success-message" id="successMessage">
+                    ✓ Contenido agregado exitosamente
+                </div>
+
+                <div class="form-group">
+                    <label for="articleTitle">Título del Artículo/Investigación</label>
+                    <input type="text" id="articleTitle" placeholder="Ej: Avances en edición genética CRISPR">
+                </div>
+
+                <div class="form-group">
+                    <label for="articleAuthor">Autor(es)</label>
+                    <input type="text" id="articleAuthor" placeholder="Nombre del investigador o equipo">
+                </div>
+
+                <div class="form-group">
+                    <label for="articleContent">Contenido / Descripción</label>
+                    <textarea id="articleContent" placeholder="Describe la investigación, hallazgos, metodología o información relevante..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>📎 Archivos Adjuntos (PDF, Imágenes, Documentos)</label>
+                    <div class="upload-zone" id="uploadZone">
+                        <div class="upload-icon-large">☁️</div>
+                        <h4 style="color: var(--primary); margin-bottom: 0.5rem;">
+                            Arrastra archivos aquí o haz clic para seleccionar
+                        </h4>
+                        <p style="color: var(--gray); font-size: 0.9rem;">
+                            PDF, Word, Excel, imágenes científicas, gráficos
+                        </p>
+                        <input type="file" id="articleFiles" class="file-input" multiple>
+                    </div>
+                    <div id="selectedFiles" style="color: var(--gray); font-size: 0.9rem;"></div>
+                </div>
+
+                <div style="display: flex; gap: 1rem;">
+                    <button class="btn" onclick="submitArticle()">Publicar Contenido</button>
+                    <button class="btn btn-secondary" onclick="clearForm()">Limpiar Formulario</button>
+                </div>
+            </div>
+
+            <div class="comments-section">
+                <div class="comments-header">
+                    <h2 class="panel-title" style="margin-bottom: 0;">
+                        <span class="panel-icon">💬</span>
+                        Comentarios y Discusión
+                    </h2>
+                    <span class="comments-count" id="commentsCount">0 comentarios</span>
+                </div>
+
+                <div class="comment-form">
+                    <h3 style="color: var(--primary); margin-bottom: 1.5rem; font-size: 1.2rem;">
+                        Agregar Comentario
+                    </h3>
+
+                    <div class="form-row">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="commentUsername">Nombre de Usuario</label>
+                            <input type="text" id="commentUsername" placeholder="Tu nombre o alias">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="commentEmail">Email (opcional)</label>
+                            <input type="email" id="commentEmail" placeholder="tu@email.com">
+                        </div>
+                    </div>
+
+                    <div class="admin-toggle">
+                        <input type="checkbox" id="isAdmin">
+                        <label for="isAdmin">🔐 Publicar como Administrador del sitio</label>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="commentText">Tu Comentario</label>
+                        <textarea id="commentText" placeholder="Comparte tu opinión, preguntas o aportes sobre este tema científico..." style="min-height: 100px;"></textarea>
+                    </div>
+
+                    <div style="display: flex; gap: 1rem;">
+                        <button class="btn" onclick="submitComment()">Publicar Comentario</button>
+                        <button class="btn btn-secondary" onclick="clearCommentForm()">Limpiar</button>
+                    </div>
+                </div>
+
+                <div class="comments-list" id="commentsList">
+                    <div class="no-comments">
+                        Aún no hay comentarios. ¡Sé el primero en comentar!
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Ciencia & Tecnología. Todos los derechos reservados.</p>
+        <p style="margin-top: 1rem; color: var(--primary);">Portal Científico de Investigación y Desarrollo</p>
+    </footer>
+
+    <script>
+        const scientificAreas = [
+            {
+                id: 'biotecnologia',
+                icon: '🧬',
+                title: 'Biotecnología',
+                shortDesc: 'Avances en biotecnología, genética y medicina molecular',
+                fullDesc: 'Explora los últimos avances en ingeniería genética, CRISPR, terapias génicas, biología sintética y aplicaciones médicas de la biotecnología moderna.'
+            },
+            {
+                id: 'inteligencia-artificial',
+                icon: '🤖',
+                title: 'Inteligencia Artificial',
+                shortDesc: 'Machine learning, deep learning y sus aplicaciones',
+                fullDesc: 'Descubre las innovaciones en redes neuronales, procesamiento del lenguaje natural, visión por computadora, IA generativa y sistemas inteligentes aplicados a diversos campos.'
+            },
+            {
+                id: 'exploracion-espacial',
+                icon: '🚀',
+                title: 'Exploración Espacial',
+                shortDesc: 'Misiones espaciales, astronomía y tecnología aeroespacial',
+                fullDesc: 'Investigaciones sobre misiones a Marte, exploración lunar, telescopios espaciales, exoplanetas, astrofísica y las últimas tecnologías en propulsión espacial.'
+            },
+            {
+                id: 'energias-renovables',
+                icon: '⚡',
+                title: 'Energías Renovables',
+                shortDesc: 'Energía solar, eólica y tecnologías sostenibles',
+                fullDesc: 'Avances en paneles solares de nueva generación, turbinas eólicas, almacenamiento de energía, fusión nuclear, hidrógeno verde y soluciones para la transición energética.'
+            },
+            {
+                id: 'fisica-cuantica',
+                icon: '🔬',
+                title: 'Física Cuántica',
+                shortDesc: 'Computación cuántica y física de partículas',
+                fullDesc: 'Investigaciones en computadoras cuánticas, criptografía cuántica, entrelazamiento cuántico, aceleradores de partículas y teorías fundamentales de la física.'
+            },
+            {
+                id: 'internet-conectividad',
+                icon: '🌐',
+                title: 'Internet & Conectividad',
+                shortDesc: 'Innovaciones en redes, 5G, IoT y comunicaciones',
+                fullDesc: 'Desarrollos en redes 6G, Internet de las Cosas, edge computing, satélites de baja órbita, blockchain y la evolución de las infraestructuras de comunicación global.'
+            }
+        ];
+
+        let articlesData = {};
+        let commentsData = {};
+        scientificAreas.forEach(area => {
+            articlesData[area.id] = [];
+            commentsData[area.id] = [];
+        });
+
+        let currentArea = null;
+        let selectedFiles = [];
+
+        function initializeCards() {
+            const grid = document.getElementById('cardsGrid');
+            grid.innerHTML = scientificAreas.map(area => `
+                <div class="card" onclick="showDetail('${area.id}')">
+                    <div class="card-icon">${area.icon}</div>
+                    <h3>${area.title}</h3>
+                    <p>${area.shortDesc}</p>
+                    <div class="card-arrow">→</div>
+                </div>
+            `).join('');
+        }
+
+        function showDetail(areaId) {
+            currentArea = scientificAreas.find(a => a.id === areaId);
+            
+            document.getElementById('detailIcon').textContent = currentArea.icon;
+            document.getElementById('detailTitle').textContent = currentArea.title;
+            document.getElementById('detailDescription').textContent = currentArea.fullDesc;
+            
+            renderArticles(areaId);
+            renderComments(areaId);
+            updateCommentsCount(areaId);
+            
+            document.getElementById('homeView').classList.remove('active');
+            document.getElementById('detailView').classList.add('active');
+            document.getElementById('backBtn').classList.add('active');
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showHome() {
+            document.getElementById('detailView').classList.remove('active');
+            document.getElementById('homeView').classList.add('active');
+            document.getElementById('backBtn').classList.remove('active');
+            clearForm();
+            clearCommentForm();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderArticles(areaId) {
+            const container = document.getElementById('articlesContainer');
+            const articles = articlesData[areaId];
+            
+            if (articles.length === 0) {
+                container.innerHTML = `<div class="no-content">No hay contenido publicado aún. ¡Sé el primero en agregar información!</div>`;
+                return;
+            }
+            
+            container.innerHTML = articles.map((article, index) => `
+                <div class="article-item">
+                    <div class="article-header">
+                        <div>
+                            <h3 class="article-title">${article.title}</h3>
+                            <p class="article-meta">Por ${article.author} • ${article.date}</p>
+                        </div>
+                        <button class="delete-article-btn" onclick="deleteArticle(${index})">Eliminar</button>
+                    </div>
+                    <p class="article-content">${article.content}</p>
+                    ${article.files.length > 0 ? `
+                        <div class="article-files">
+                            ${article.files.map(file => `<span class="file-badge">📄 ${file.name}</span>`).join('')}
+                        </div>
+                    ` : ''}
+                </div>
+            `).join('');
+        }
+
+        function getInitials(name) {
+            return name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
+        }
+
+        function updateCommentsCount(areaId) {
+            const count = commentsData[areaId].length;
+            document.getElementById('commentsCount').textContent = `${count} comentario${count !== 1 ? 's' : ''}`;
+        }
+
+        function renderComments(areaId) {
+            const container = document.getElementById('commentsList');
+            const comments = commentsData[areaId];
+            
+            if (comments.length === 0) {
+                container.innerHTML = `<div class="no-comments">Aún no hay comentarios. ¡Sé el primero en comentar!</div>`;
+                return;
+            }
+            
+            container.innerHTML = comments.map((comment, index) => `
+                <div class="comment-item ${comment.isAdmin ? 'admin' : ''}">
+                    <div class="comment-header-info">
+                        <div class="comment-user-info">
+                            <div class="comment-avatar">${getInitials(comment.username)}</div>
+                            <div class="comment-user-details">
+                                <div class="comment-username">
+                                    ${comment.username}
+                                    ${comment.isAdmin ? '<span class="admin-badge">Admin</span>' : ''}
+                                </div>
+                                <div class="comment-timestamp">${comment.date}</div>
+                            </div>
+                        </div>
+                        <div class="comment-actions">
+                            <button class="comment-delete-btn" onclick="deleteComment(${index})">Eliminar</button>
+                        </div>
+                    </div>
+                    <p class="comment-text">${comment.text}</p>
+                </div>
+            `).join('');
+        }
+
+        function submitComment() {
+            const username = document.getElementById('commentUsername').value.trim();
+            const text = document.getElementById('commentText').value.trim();
+            const isAdmin = document.getElementById('isAdmin').checked;
+            
+            if (!username || !text) {
+                alert('Por favor completa el nombre de usuario y el comentario');
+                return;
+            }
+            
+            const comment = {
+                username: username,
+                text: text,
+                isAdmin: isAdmin,
+                date: new Date().toLocaleString('es-ES', {
+                    day: '2-digit',
+                    month: 'long',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                })
+            };
+            
+            commentsData[currentArea.id].unshift(comment);
+            renderComments(currentArea.id);
+            updateCommentsCount(currentArea.id);
+            clearCommentForm();
+            
+            document.getElementById('commentsList').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function deleteComment(index) {
+            if (confirm('¿Estás seguro de que deseas eliminar este comentario?')) {
+                commentsData[currentArea.id].splice(index, 1);
+                renderComments(currentArea.id);
+                updateCommentsCount(currentArea.id);
+            }
+        }
+
+        function clearCommentForm() {
+            document.getElementById('commentUsername').value = '';
+            document.getElementById('commentEmail').value = '';
+            document.getElementById('commentText').value = '';
+            document.getElementById('isAdmin').checked = false;
+        }
+
+        const uploadZone = document.getElementById('uploadZone');
+        const fileInput = document.getElementById('articleFiles');
+
+        uploadZone.addEventListener('click', () => fileInput.click());
+        uploadZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadZone.classList.add('drag-over');
+        });
+        uploadZone.addEventListener('dragleave', () => uploadZone.classList.remove('drag-over'));
+        uploadZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadZone.classList.remove('drag-over');
+            handleFiles(e.dataTransfer.files);
+        });
+        fileInput.addEventListener('change', (e) => handleFiles(e.target.files));
+
+        function handleFiles(files) {
+            selectedFiles = Array.from(files);
+            updateSelectedFiles();
+        }
+
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return Math.round(bytes / Math.pow(k, i) * 100) / 100 + ' ' + sizes[i];
+        }
+
+        function updateSelectedFiles() {
+            const container = document.getElementById('selectedFiles');
+            if (selectedFiles.length === 0) {
+                container.innerHTML = '';
+                return;
+            }
+            container.innerHTML = `<strong style="color: var(--primary);">Archivos seleccionados:</strong><br>${selectedFiles.map(f => `• ${f.name} (${formatFileSize(f.size)})`).join('<br>')}`;
+        }
+
+        function submitArticle() {
+            const title = document.getElementById('articleTitle').value.trim();
+            const author = document.getElementById('articleAuthor').value.trim();
+            const content = document.getElementById('articleContent').value.trim();
+            
+            if (!title || !author || !content) {
+                alert('Por favor completa todos los campos obligatorios (Título, Autor y Contenido)');
+                return;
+            }
+            
+            const article = {
+                title: title,
+                author: author,
+                content: content,
+                files: selectedFiles.map(f => ({ name: f.name, size: f.size })),
+                date: new Date().toLocaleString('es-ES', {
+                    day: '2-digit',
+                    month: 'long',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                })
+            };
+            
+            articlesData[currentArea.id].unshift(article);
+            renderArticles(currentArea.id);
+            
+            const successMsg = document.getElementById('successMessage');
+            successMsg.classList.add('show');
+            setTimeout(() => successMsg.classList.remove('show'), 3000);
+            
+            clearForm();
+            document.getElementById('articlesContainer').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function clearForm() {
+            document.getElementById('articleTitle').value = '';
+            document.getElementById('articleAuthor').value = '';
+            document.getElementById('articleContent').value = '';
+            fileInput.value = '';
+            selectedFiles = [];
+            updateSelectedFiles();
+        }
+
+        function deleteArticle(index) {
+            if (confirm('¿Estás seguro de que deseas eliminar este contenido?')) {
+                articlesData[currentArea.id].splice(index, 1);
+                renderArticles(currentArea.id);
+            }
+        }
+
+        initializeCards();
+    </script>
+</body>
+</html>
